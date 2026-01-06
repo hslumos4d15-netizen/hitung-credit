@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hitung Total Credit</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 30px;
+    }
+    textarea {
+      width: 100%;
+      height: 250px;
+      font-size: 14px;
+      padding: 10px;
+    }
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      background: #04AA6D;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Hitung Total Credit</h2>
+<p>Paste data log di bawah lalu klik HITUNG.</p>
+
+<textarea id="logInput"></textarea>
+
+<br>
+<button onclick="hitungCredit()">HITUNG CREDIT</button>
+
+<div class="result">
+  Total Credit: <span id="hasil">IDR 0</span>
+</div>
+
+<script>
+function hitungCredit() {
+  const text = document.getElementById("logInput").value;
+  const lines = text.split("\n");
+
+  let totalCredit = 0;
+
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].trim().toLowerCase() === "credit") {
+      const nextLine = lines[i + 1] || "";
+      const match = nextLine.match(/IDR\s*([\d,]+)/i);
+      if (match) {
+        totalCredit += parseInt(match[1].replace(/,/g, ""));
+      }
+    }
+  }
+
+  document.getElementById("hasil").innerText =
+    "IDR " + totalCredit.toLocaleString("id-ID");
+}
+</script>
+
+</body>
+</html>
