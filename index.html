@@ -47,16 +47,22 @@
 <script>
 function hitungCredit() {
   const text = document.getElementById("logInput").value;
-  const lines = text.split("\n");
+  const matches = text.match(/Credit\s*[\r\n]+IDR\s*([\d,\.]+)/gi);
 
   let totalCredit = 0;
 
-  for (let i = 0; i < lines.length; i++) {
-    if (lines[i].trim().toLowerCase() === "credit") {
-      const nextLine = lines[i + 1] || "";
-      const match = nextLine.match(/IDR\s*([\d,]+)/i);
-      if (match) {
-        totalCredit += parseInt(match[1].replace(/,/g, ""));
+  if (matches) {
+    matches.forEach(item => {
+      const angka = item.match(/IDR\s*([\d,\.]+)/i)[1];
+      totalCredit += parseInt(angka.replace(/[.,]/g, ""));
+    });
+  }
+
+  document.getElementById("hasil").innerText =
+    totalCredit.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+</script>
+
       }
     }
   }
