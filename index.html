@@ -45,9 +45,12 @@
 </div>
 
 <script>
-function hitungCredit() {
-  const text = document.getElementById("logInput").value;
-  const matches = text.match(/Credit\s*[\r\n]+IDR\s*([\d,\.]+)/gi);
+function formatKoma(angka) {
+  return angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  document.getElementById("hasil").innerText = formatKoma(totalCredit);
+
+}
+
 
   let totalCredit = 0;
 
